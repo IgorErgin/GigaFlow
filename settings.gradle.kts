@@ -24,4 +24,12 @@ dependencyResolutionManagement {
 
 rootProject.name = "GigaFlow"
 include(":app")
- 
+
+// Core модули (Инфраструктура)
+include(":core:common")
+include(":core:network")
+include(":core:ui")
+include(":core:database")
+include(":core:mvi")
+include(":feature:auth:api")
+include(":feature:auth:impl")
