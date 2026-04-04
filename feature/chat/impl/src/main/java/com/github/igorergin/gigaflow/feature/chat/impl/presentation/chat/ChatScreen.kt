@@ -25,6 +25,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.github.igorergin.gigaflow.core.ui.GigaFlowTheme
+import com.github.igorergin.gigaflow.feature.chat.api.domain.model.ChatError
 import com.github.igorergin.gigaflow.feature.chat.api.domain.model.ChatMessage
 import com.github.igorergin.gigaflow.feature.chat.api.domain.model.MessageRole
 
@@ -37,11 +38,19 @@ fun ChatScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val listState = rememberLazyListState()
 
+    val getErrorMessage: (ChatError) -> String = { error ->
+        when (error) {
+            is ChatError.NetworkError -> "Проблемы с интернетом. Проверьте соединение."
+            is ChatError.TokenExpired -> "Сессия истекла. Пожалуйста, войдите заново."
+            is ChatError.Unknown -> error.message
+        }
+    }
+
     LaunchedEffect(Unit) {
         viewModel.effect.collect { effect ->
             when (effect) {
-                is ChatEffect.ShowSnackbar -> {
-                    snackbarHostState.showSnackbar(effect.message)
+                is ChatEffect.ShowError -> {
+                    snackbarHostState.showSnackbar(getErrorMessage(effect.error))
                 }
                 is ChatEffect.ScrollToBottom -> {
                     if (state.messages.isNotEmpty()) {
