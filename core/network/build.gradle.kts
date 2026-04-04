@@ -25,6 +25,9 @@ dependencies {
     implementation(libs.bundles.network)
     implementation(libs.hilt.android)
     implementation("androidx.compose.runtime:runtime:1.7.0")
+    implementation("androidx.datastore:datastore-preferences:1.2.1")
+    implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.datastore.core)
     ksp(libs.hilt.compiler)
     testImplementation(libs.junit)
 }
