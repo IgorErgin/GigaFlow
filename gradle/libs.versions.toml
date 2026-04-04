@@ -117,6 +117,13 @@ network = [
     "okhttp-logging",
     "kotlinx-serialization-json"
 ]
+
+room = [
+    "room-runtime",
+    "room-ktx",
+    "room-compiler",
+    "room-paging"
+]
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
 android-library = { id = "com.android.library", version.ref = "agp" }
