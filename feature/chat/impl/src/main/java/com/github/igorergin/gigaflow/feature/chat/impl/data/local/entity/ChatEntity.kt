@@ -5,7 +5,7 @@ import androidx.room.PrimaryKey
 
 
 @Entity(tableName = "chats")
-internal data class ChatEntity(
+data class ChatEntity(
     @PrimaryKey
     val id: String,
     val title: String,

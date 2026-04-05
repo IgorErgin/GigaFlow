@@ -78,7 +78,7 @@ class LoginViewModel @Inject constructor(
         val email = currentState.email.trim()
         val password = currentState.password
 
-        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+        if (!EMAIL_REGEX.matches(email)) {
             updateState { copy(error = "Некорректный формат E-mail") }
             return
         }
@@ -119,5 +119,17 @@ class LoginViewModel @Inject constructor(
                 }
             }
         }
+    }
+
+    companion object {
+        private val EMAIL_REGEX = Regex(
+            "[a-zA-Z0-9\\+\\.\\_\\%\\-\\+]{1,256}" +
+                    "\\@" +
+                    "[a-zA-Z0-9][a-zA-Z0-9\\-]{0,64}" +
+                    "(" +
+                    "\\." +
+                    "[a-zA-Z0-9][a-zA-Z0-9\\-]{0,25}" +
+                    ")+"
+        )
     }
 }

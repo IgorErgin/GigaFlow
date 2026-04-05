@@ -22,5 +22,7 @@ android {
 dependencies {
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.javax.inject)
-    implementation("androidx.compose.runtime:runtime:1.10.6")
+    implementation(libs.androidx.compose.runtime)
+    ksp(libs.hilt.compiler)
+    implementation(libs.hilt.android)
 }

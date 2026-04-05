@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.gigaflow.feature.auth.api"
+    namespace = "com.github.igorergin.gigaflow.feature.auth.api"
     compileSdk = 36
 
     defaultConfig {
@@ -18,5 +18,5 @@ dependencies {
 
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.coroutines.android)
-    implementation("androidx.compose.runtime:runtime:1.10.6")
+    implementation(libs.androidx.compose.runtime)
 }

@@ -1,0 +1,12 @@
+<resources>
+    <string name="login_title">Вход в аккаунт</string>
+    <string name="login_label_email">E-mail</string>
+    <string name="login_label_password">Пароль</string>
+    <string name="login_button_signin">Войти</string>
+    <string name="login_divider_or">или</string>
+    <string name="login_button_google">Войти через Google</string>
+    <string name="login_button_signup">Нет аккаунта? Зарегистрироваться</string>
+    <string name="login_error_google_token_not_found">Ошибка: токен не найден в ответе</string>
+    <string name="login_error_google_prefix">Ошибка Google: %1$s</string>
+    <string name="login_error_system_prefix">Системная ошибка: %1$s</string>
+</resources>

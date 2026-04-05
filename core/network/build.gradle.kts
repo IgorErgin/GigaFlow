@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
@@ -9,9 +11,23 @@ android {
     namespace = "com.github.igorergin.gigaflow.core.network"
     compileSdk = 36
 
-    defaultConfig {
+    val localProperties = Properties()
+    val localPropertiesFile = rootProject.file("local.properties")
+    if (localPropertiesFile.exists()) {
+        localPropertiesFile.inputStream().use { localProperties.load(it) }
+    }
 
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+
+    defaultConfig {
+        minSdk = 26
+
+        val authToken = localProperties.getProperty("AUTH_TOKEN") ?: ""
+        buildConfigField("String", "AUTH_TOKEN", "\"$authToken\"")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     compileOptions {
@@ -22,12 +38,13 @@ android {
 
 dependencies {
     implementation(project(":core:common"))
+    implementation(platform(libs.androidx.compose.bom))
     implementation(libs.bundles.network)
     implementation(libs.hilt.android)
-    implementation("androidx.compose.runtime:runtime:1.7.0")
-    implementation("androidx.datastore:datastore-preferences:1.2.1")
+    implementation(libs.androidx.compose.runtime)
     implementation(libs.androidx.datastore.preferences)
     implementation(libs.androidx.datastore.core)
+    implementation(libs.androidx.compose.material.icons.extended)
     ksp(libs.hilt.compiler)
     testImplementation(libs.junit)
 }

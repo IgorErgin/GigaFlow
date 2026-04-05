@@ -1,0 +1,13 @@
+<resources>
+    <string name="profile_title">Профиль</string>
+    <string name="profile_change_theme_content_description">Сменить тему</string>
+    <string name="profile_photo_content_description">Фото профиля</string>
+    <string name="profile_edit_photo_content_description">Изменить фото</string>
+    <string name="profile_label_name">Имя пользователя</string>
+    <string name="profile_label_email">E-mail</string>
+    <string name="profile_label_phone">Телефон</string>
+    <string name="profile_tokens_available">Доступные токены</string>
+    <string name="profile_button_save">Сохранить изменения</string>
+    <string name="profile_button_edit">Редактировать профиль</string>
+    <string name="profile_button_logout">Выйти из аккаунта</string>
+</resources>

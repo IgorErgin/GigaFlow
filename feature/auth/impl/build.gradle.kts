@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.compose)
@@ -7,15 +9,25 @@ plugins {
 }
 
 android {
-    namespace = "com.example.gigaflow.feature.auth.impl"
+    namespace = "com.github.igorergin.gigaflow.feature.auth.impl"
     compileSdk = 36
 
+    val localProperties = Properties()
+    val localPropertiesFile = rootProject.file("local.properties")
+    if (localPropertiesFile.exists()) {
+        localProperties.load(localPropertiesFile.inputStream())
+    }
+
     defaultConfig {
-        minSdk = 26
+        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val googleClientId = localProperties.getProperty("GOOGLE_SERVER_CLIENT_ID") ?: ""
+        buildConfigField("String", "GOOGLE_SERVER_CLIENT_ID", "\"$googleClientId\"")
     }
 
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -33,7 +45,10 @@ dependencies {
     implementation(libs.googleid)
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.compose.material.icons.extended)
-    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
+    implementation(libs.androidx.credentials.play.services.auth)
+    implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.material.icons.extended)
+    testImplementation(libs.bundles.test)
 
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
