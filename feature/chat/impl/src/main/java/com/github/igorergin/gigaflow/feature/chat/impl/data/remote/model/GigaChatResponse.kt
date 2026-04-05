@@ -4,7 +4,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-internal data class GigaChatResponse(
+data class GigaChatResponse(
     @SerialName("choices") val choices: List<ChoiceDto>,
     @SerialName("created") val created: Long,
     @SerialName("model") val model: String,

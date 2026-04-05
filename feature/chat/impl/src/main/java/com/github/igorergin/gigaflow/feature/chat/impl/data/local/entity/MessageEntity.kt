@@ -18,7 +18,7 @@ import androidx.room.PrimaryKey
     ],
     indices = [Index("chatId")]
 )
-internal data class MessageEntity(
+data class MessageEntity(
     @PrimaryKey
     val id: String,
     val chatId: String,

@@ -5,10 +5,11 @@ import com.github.igorergin.gigaflow.feature.chat.impl.data.remote.model.GigaCha
 import com.github.igorergin.gigaflow.feature.chat.impl.data.remote.model.ModelsResponseDto
 import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.Header
 import retrofit2.http.POST
 
 
-internal interface GigaChatService {
+interface GigaChatService {
 
     /**
      * Получение списка доступных моделей.
@@ -21,6 +22,7 @@ internal interface GigaChatService {
      */
     @POST("api/v1/chat/completions")
     suspend fun completions(
+        @Header("X-Request-ID") requestId: String,
         @Body request: GigaChatRequest
     ): GigaChatResponse
 }

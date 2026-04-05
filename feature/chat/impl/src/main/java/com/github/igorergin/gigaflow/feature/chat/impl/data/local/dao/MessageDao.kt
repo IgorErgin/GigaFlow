@@ -8,16 +8,10 @@ import com.github.igorergin.gigaflow.feature.chat.impl.data.local.entity.Message
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-internal interface MessageDao {
-    /**
-     * Наблюдение за сообщениями конкретного чата в хронологическом порядке.
-     */
+interface MessageDao {
     @Query("SELECT * FROM messages WHERE chatId = :chatId ORDER BY timestamp ASC")
     fun observeMessagesForChat(chatId: String): Flow<List<MessageEntity>>
 
-    /**
-     * Одноразовый запрос сообщений.
-     */
     @Query("SELECT * FROM messages WHERE chatId = :chatId ORDER BY timestamp ASC")
     suspend fun getMessagesForChat(chatId: String): List<MessageEntity>
 
@@ -26,4 +20,7 @@ internal interface MessageDao {
 
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertMessages(messages: List<MessageEntity>)
+
+    @Query("DELETE FROM messages WHERE id = :messageId")
+    suspend fun deleteMessageById(messageId: String)
 }

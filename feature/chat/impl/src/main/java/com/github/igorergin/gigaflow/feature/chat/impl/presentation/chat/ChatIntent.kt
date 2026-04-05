@@ -7,4 +7,6 @@ sealed interface ChatIntent : UiIntent {
     data object SendMessageClicked : ChatIntent
     data object ClearHistoryClicked : ChatIntent
     data object ErrorDismissed : ChatIntent
+    data class ModelSelected(val model: String) : ChatIntent
+    data class ModelMenuExpandedChanged(val isExpanded: Boolean) : ChatIntent
 }

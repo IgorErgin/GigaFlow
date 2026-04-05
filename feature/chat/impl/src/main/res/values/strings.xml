@@ -1,0 +1,14 @@
+<resources>
+    <string name="chat_error_network">Проблемы с интернетом. Проверьте соединение.</string>
+    <string name="chat_error_token_expired">Сессия истекла. Пожалуйста, войдите заново.</string>
+    <string name="chat_back_content_description">Назад</string>
+    <string name="chat_title">GigaFlow</string>
+    <string name="chat_select_model_content_description">Выбрать модель</string>
+    <string name="chat_clear_history_content_description">Очистить историю</string>
+    <string name="chat_list_new_chat_content_description">Новый чат</string>
+    <string name="chat_input_placeholder">Сообщение или запрос картинки&#8230;</string>
+    <string name="chat_input_send_content_description">Отправить</string>
+    <string name="chat_empty_title">Чем я могу вам помочь?</string>
+    <string name="chat_empty_subtitle">Напишите запрос или попросите нарисовать картинку</string>
+    <string name="chat_typing_indicator">GigaChat печатает&#8230;</string>
+</resources>

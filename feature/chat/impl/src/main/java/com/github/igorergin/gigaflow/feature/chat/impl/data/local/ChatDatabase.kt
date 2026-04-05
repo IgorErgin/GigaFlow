@@ -12,7 +12,7 @@ import com.github.igorergin.gigaflow.feature.chat.impl.data.local.entity.Message
     version = 1,
     exportSchema = false
 )
-internal abstract class ChatDatabase : RoomDatabase() {
+abstract class ChatDatabase : RoomDatabase() {
     abstract val chatDao: ChatDao
     abstract val messageDao: MessageDao
 }

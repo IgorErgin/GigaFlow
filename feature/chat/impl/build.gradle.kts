@@ -30,13 +30,20 @@ dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.bundles.compose)
     implementation(libs.bundles.room)
+    ksp(libs.room.compiler)
     implementation(libs.bundles.network)
     implementation(libs.hilt.android)
     implementation(libs.googleid)
     ksp(libs.hilt.compiler)
     implementation(libs.androidx.compose.material.icons.extended)
-    implementation("androidx.credentials:credentials-play-services-auth:1.5.0")
+    implementation(libs.androidx.credentials.play.services.auth)
 
     implementation(platform(libs.firebase.bom))
     implementation(libs.firebase.auth)
+    implementation(libs.coil.compose)
+
+    testImplementation(libs.bundles.test)
+
+
+
 }

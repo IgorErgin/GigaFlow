@@ -8,7 +8,7 @@ import com.github.igorergin.gigaflow.feature.chat.impl.data.local.entity.ChatEnt
 import kotlinx.coroutines.flow.Flow
 
 @Dao
-internal interface ChatDao {
+interface ChatDao {
     /**
      * Возвращает список всех чатов, отсортированный по времени последнего обновления (сначала новые).
      */
